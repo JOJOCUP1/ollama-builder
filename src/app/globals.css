@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   B2B PREMIUM DESIGN SYSTEM
+   From CLAUDE.md - Stripe/Linear quality
+   ============================================ */
+
+:root {
+  /* Typography Scale */
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 17px;
+  --text-xl: 20px;
+  --text-2xl: 28px;
+  --text-3xl: 40px;
+  --text-hero: 64px;
+
+  /* Light Mode Colors */
+  --bg-base: #fafaf9;
+  --bg-subtle: #f4f4f2;
+  --bg-overlay: #eeecea;
+  --border: #e4e2df;
+  --border-strong: #c9c7c4;
+  --text-primary: #1a1916;
+  --text-secondary: #706e69;
+  --text-tertiary: #a09d98;
+  --accent: #1d1d1b;
+  --accent-hover: #2d2d2b;
+  --accent-text: #fafaf9;
+  --brand: #5b6af0;
+  --success: #1a7f5a;
+  --warning: #b45309;
+  --danger: #c0392b;
+
+  /* Spacing (8px grid) */
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+}
+
+.dark {
+  /* Dark Mode Colors */
+  --bg-base: #111110;
+  --bg-subtle: #1a1a18;
+  --bg-overlay: #2a2a28;
+  --border: #2a2a28;
+  --border-strong: #3a3a38;
+  --text-primary: #ededeb;
+  --text-secondary: #878580;
+  --text-tertiary: #6a6865;
+}
+
+/* Base Styles */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  /* Focus rings */
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* Component Styles */
+@layer components {
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md font-medium
+           transition-all duration-200 ease-out
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand
+           disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply bg-accent text-accent-text hover:bg-accent-hover;
+  }
+
+  .btn-secondary {
+    @apply bg-bg-subtle text-text-primary hover:bg-bg-overlay
+           border border-border;
+  }
+
+  .btn-ghost {
+    @apply hover:bg-bg-subtle;
+  }
+
+  /* Cards */
+  .card {
+    @apply rounded-lg border border-border bg-bg-base p-6
+           transition-all duration-200
+           hover:shadow-lg hover:-translate-y-0.5;
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full rounded-md border border-border bg-bg-base
+           px-3 py-2 text-sm
+           placeholder:text-text-tertiary
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand
+           disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* Labels */
+  .label {
+    @apply text-xs font-medium uppercase tracking-wider text-text-secondary;
+  }
+
+  /* Sections */
+  .section {
+    @apply py-20 md:py-24;
+  }
+
+  /* Container */
+  .container {
+    @apply mx-auto max-w-6xl px-6;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center rounded-full bg-bg-subtle
+           px-2.5 py-0.5 text-xs font-medium uppercase tracking-wider
+           text-text-secondary;
+  }
+
+  .badge-brand {
+    @apply bg-brand/10 text-brand;
+  }
+}
+
+/* Utilities */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stagger-enter {
+    @apply opacity-0;
+    animation: staggerFadeIn 0.5s ease-out forwards;
+  }
+
+  .stagger-enter-delay-1 {
+    animation-delay: 0.05s;
+  }
+
+  .stagger-enter-delay-2 {
+    animation-delay: 0.1s;
+  }
+
+  .stagger-enter-delay-3 {
+    animation-delay: 0.15s;
+  }
+
+  .stagger-enter-delay-4 {
+    animation-delay: 0.2s;
+  }
+}
+
+@keyframes staggerFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
